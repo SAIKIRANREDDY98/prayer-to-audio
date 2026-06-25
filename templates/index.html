@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selah — Elegant Prayer to Audio Library</title>
+    <!-- Modern Typography: Playfair Display for headers, Inter for UI elements -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for serene icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheets -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/cowork_dashboard.css">
+</head>
+<body>
+<!-- cowork unified dashboard: shared left sidebar (proof: Prayer) -->
+<aside class="cwk-side" style="--cwk-accent:#d4af37;">
+  <a class="cwk-side-brand" href="http://127.0.0.1:5070/" title="Dashboard Hub">
+    <span class="cwk-side-mark">SK</span>
+    <span><b>Saikiran Studio</b><small>Workspace</small></span>
+  </a>
+  <div class="cwk-side-label">Dashboards</div>
+  <nav class="cwk-side-nav" aria-label="Dashboards">
+    <a class="cwk-item is-active" style="--cwk-item-color:#d4af37;" href="http://127.0.0.1:5001">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3 16 3-20 3 18 2-8h3"/></svg>
+      <span>Prayer</span><span class="cwk-dot"></span>
+    </a>
+    <a class="cwk-item" style="--cwk-item-color:#2d6cdf;" href="http://127.0.0.1:5005">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <span>Jobs / Atlas</span><span class="cwk-dot"></span>
+    </a>
+    <a class="cwk-item" style="--cwk-item-color:#b45f06;" href="http://127.0.0.1:5006">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+      <span>Resume</span><span class="cwk-dot"></span>
+    </a>
+    <a class="cwk-item" style="--cwk-item-color:#d19700;" href="http://127.0.0.1:5050">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Banana Cards</span><span class="cwk-dot"></span>
+    </a>
+    <a class="cwk-item" style="--cwk-item-color:#607744;" href="http://127.0.0.1:5070/view/visualization">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>
+      <span>Visualization</span><span class="cwk-dot"></span>
+    </a>
+    <a class="cwk-item" style="--cwk-item-color:#8b7cf6;" href="http://127.0.0.1:8000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+      <span>Live Coach</span><span class="cwk-dot"></span>
+    </a>
+    <a class="cwk-item" style="--cwk-item-color:#4aa8ff;" href="http://127.0.0.1:8765">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+      <span>JOBOPS</span><span class="cwk-dot"></span>
+    </a>
+  </nav>
+  <div class="cwk-side-foot">
+    <div class="cwk-side-status"><span class="pulse"></span> Prayer · running</div>
+    <a class="cwk-hub-link" href="http://127.0.0.1:5070/">Open Control Center &rarr;</a>
+  </div>
+</aside>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('cwk-embed');</script>
+<style>/* cowork: remap Prayer surfaces to the unified charcoal system (keeps the gold accent) */
+  :root{
+    --bg-primary:#09090b; --bg-secondary:#0e0e11; --bg-tertiary:#141418;
+    --text-primary:#fafafa; --text-secondary:#a1a1aa; --text-muted:#71717a;
+    --border-color:rgba(255,255,255,.08); --border-color-hover:rgba(255,255,255,.18);
+    --card-shadow:0 1px 0 rgba(255,255,255,.03), 0 14px 40px rgba(0,0,0,.45);
+  }
+  .app-header{ background:rgba(14,14,17,.72)!important; backdrop-filter:saturate(160%) blur(12px); }
+  .floating-audio-player{ left:var(--cwk-side-w)!important; right:0!important; width:auto!important; }
+  @media (max-width:880px){ .floating-audio-player{ left:0!important; } }
+</style>
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-container">
+                <i class="fa-solid fa-wind logo-icon"></i>
+                <div class="brand">
+                    <h1>Selah</h1>
+                    <p class="subtitle">Turning prayers into reverent voices</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <div id="connection-badge" class="connection-badge error">
+                    <span class="dot"></span>
+                    <span class="label">No API Key</span>
+                </div>
+                <button id="btn-open-settings" class="icon-btn" title="ElevenLabs Settings" aria-label="Settings">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- API Config Sidebar Panel (Drawer) -->
+        <div id="settings-drawer" class="settings-drawer">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-key"></i> Settings</h3>
+                <button id="btn-close-settings" class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="drawer-content">
+                <div class="form-group">
+                    <label for="input-api-key">ElevenLabs API Key</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock input-left-icon"></i>
+                        <input type="password" id="input-api-key" placeholder="Enter ElevenLabs API Key...">
+                        <button id="btn-toggle-key-visibility" class="input-right-btn" type="button" aria-label="Toggle Key Visibility">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <p class="help-text">Your key is stored safely in your local browser storage and never sent anywhere else.</p>
+                </div>
+
+                <div class="env-info-box">
+                    <div class="env-status-row">
+                        <span>Environment Key Detected:</span>
+                        <strong id="env-key-detected">Checking...</strong>
+                    </div>
+                </div>
+
+                <button id="btn-save-settings" class="btn primary-btn w-100">Save Configuration</button>
+                
+                <div class="instructions-box">
+                    <h4><i class="fa-solid fa-circle-info"></i> How to Connect Your Phone</h4>
+                    <p>To listen on your phone/tablet:</p>
+                    <ol>
+                        <li>Connect phone to the same Wi-Fi as your computer.</li>
+                        <li>Open browser on your phone and go to:</li>
+                    </ol>
+                    <div class="ip-address-display" id="phone-lan-url">
+                        http://loading...
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="drawer-overlay" class="drawer-overlay"></div>
+
+        <!-- Mobile Navigation Tabs (Top for layout) -->
+        <nav class="app-nav">
+            <button class="nav-tab active" data-target="tab-create">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Create</span>
+            </button>
+            <button class="nav-tab" data-target="tab-batch">
+                <i class="fa-solid fa-folder-plus"></i>
+                <span>Batch Upload</span>
+            </button>
+            <button class="nav-tab" data-target="tab-library">
+                <i class="fa-solid fa-circle-play"></i>
+                <span>My Library</span>
+            </button>
+        </nav>
+
+        <!-- Main Workspace Panels -->
+        <main class="app-main">
+
+            <!-- Section 1: Create Single Prayer -->
+            <section id="tab-create" class="tab-panel active">
+                <div class="grid-layout">
+                    <!-- Left Column: Inputs -->
+                    <div class="card panel-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-feather-pointed"></i> Synthesize Prayer</h2>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="input-title">Prayer Title</label>
+                                <input type="text" id="input-title" placeholder="e.g. Morning Solitude, Shower Prayer, Evening Stillness...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="textarea-text">Prayer Text</label>
+                                <div class="textarea-wrapper">
+                                    <textarea id="textarea-text" rows="8" placeholder="O God, steady my heart... Breathe peace into this moment..."></textarea>
+                                    <div class="textarea-footer">
+                                        <span id="char-counter">0 chars</span>
+                                        <span id="credits-estimator" class="credits-estimator">Est. 0 credits</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Voice Controls Accordion -->
+                            <div class="accordion-section open">
+                                <button class="accordion-toggle" id="btn-toggle-voice-settings">
+                                    <span><i class="fa-solid fa-microphone-lines"></i> Voice & Articulation Settings</span>
+                                    <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                                </button>
+                                
+                                <div class="accordion-content" id="voice-settings-content">
+                                    <div class="form-group">
+                                        <label for="select-voice">Select Calm Voice</label>
+                                        <select id="select-voice" class="custom-select">
+                                            <option value="21m00Tcm4TlvDq8ikWAM">Rachel (Default Calming Female)</option>
+                                            <option value="LcfcDJNvx24C16Zb1I3m">Daniel (Calm, Reverent Male)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="sliders-container">
+                                        <div class="slider-group">
+                                            <div class="slider-header">
+                                                <label for="slider-stability">Stability <span class="help-tooltip" title="Higher stability creates a calmer, steadier, and less expressive delivery—perfect for slow prayer.">?</span></label>
+                                                <span class="slider-val" id="val-stability">60%</span>
+                                            </div>
+                                            <input type="range" id="slider-stability" min="0" max="100" value="60">
+                                            <div class="slider-labels">
+                                                <span>Expressive</span>
+                                                <span>Steady (Calm)</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="slider-group">
+                                            <div class="slider-header">
+                                                <label for="slider-similarity">Clarity & Similarity <span class="help-tooltip" title="Closeness to the original voice identity. Keep high to ensure consistent calm tone.">?</span></label>
+                                                <span class="slider-val" id="val-similarity">80%</span>
+                                            </div>
+                                            <input type="range" id="slider-similarity" min="0" max="100" value="80">
+                                            <div class="slider-labels">
+                                                <span>Variable</span>
+                                                <span>Consistent</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="slider-group">
+                                            <div class="slider-header">
+                                                <label for="slider-style">Style Exaggeration <span class="help-tooltip" title="Keep low (0-15%) for a plain, sincere, and humble reading. Higher percentages sound more dramatic.">?</span></label>
+                                                <span class="slider-val" id="val-style">15%</span>
+                                            </div>
+                                            <input type="range" id="slider-style" min="0" max="100" value="15">
+                                            <div class="slider-labels">
+                                                <span>Humble/Plain</span>
+                                                <span>Dramatic</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="btn-generate" class="btn primary-btn w-100 mt-4">
+                                <i class="fa-solid fa-circle-nodes icon-spin-on-generating"></i>
+                                <span id="generate-btn-text">Generate Audio File</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Quick Play/Last Created (Desktop helper) -->
+                    <div class="card desktop-library-preview">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-circle-info"></i> Selah System</h2>
+                        </div>
+                        <div class="card-body centered-help">
+                            <i class="fa-solid fa-spa spiritual-watermark"></i>
+                            <h3>Quiet Contemplation</h3>
+                            <p>This web workspace synthesizes premium speech and bundles it as permanent, reusable MP3 files. Generate a library once and listen forever.</p>
+                            
+                            <div class="quick-tips">
+                                <h5>Quick Recommendations:</h5>
+                                <ul>
+                                    <li>Use <strong>Rachel</strong> or <strong>Charlotte</strong> for a soothing female delivery.</li>
+                                    <li>Use <strong>Daniel</strong> for a grounded, calm masculine presence.</li>
+                                    <li>Enable slow playback speed (e.g. 0.9x) in the audio player below for natural meditation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Batch Upload -->
+            <section id="tab-batch" class="tab-panel">
+                <div class="grid-layout">
+                    <!-- Left: Upload Form -->
+                    <div class="card panel-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-file-shield"></i> Batch Text Upload</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="batch-description">
+                                Drop a folder of 10 to 100 prayer `.txt` files here to convert them all in a single batch. 
+                                Each file will be compiled into its own high-quality `.mp3` with matching texts in your library.
+                            </p>
+
+                            <!-- Drop Zone -->
+                            <div id="drop-zone" class="drop-zone">
+                                <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                                <h3>Drag & Drop Prayer Files</h3>
+                                <p>or click to browse your files (Only <code>.txt</code> files allowed)</p>
+                                <input type="file" id="batch-file-input" multiple accept=".txt" class="hidden-file-input">
+                            </div>
+
+                            <!-- Selected Files List -->
+                            <div id="selected-files-container" class="selected-files-container hidden">
+                                <h4>Files Ready for Conversion (<span id="selected-files-count">0</span>)</h4>
+                                <ul id="selected-files-list" class="selected-files-list"></ul>
+                            </div>
+
+                            <!-- Batch Generation Button -->
+                            <button id="btn-batch-generate" class="btn primary-btn w-100 mt-4" disabled>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Start Batch Conversion</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Log -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-terminal"></i> Batch Generation Log</h2>
+                        </div>
+                        <div class="card-body log-body">
+                            <div id="batch-log" class="batch-log">
+                                <div class="log-placeholder">Ready. Select or drag files in to view logging...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Library & Player -->
+            <section id="tab-library" class="tab-panel">
+                <div class="card panel-card">
+                    <div class="card-header flex-header">
+                        <h2><i class="fa-solid fa-music"></i> Audio Library</h2>
+                        <div class="library-search">
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-magnifying-glass input-left-icon"></i>
+                                <input type="text" id="input-library-search" placeholder="Search prayers...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Loading State -->
+                        <div id="library-loading" class="library-state-indicator">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Loading your serene library...</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="library-empty" class="library-state-indicator hidden">
+                            <i class="fa-solid fa-music-slash"></i>
+                            <p>Your library is empty. Go to the "Create" tab to synthesize your first prayer!</p>
+                        </div>
+
+                        <!-- Main Grid of Cards -->
+                        <div id="library-grid" class="library-grid hidden"></div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+        <!-- Floating Meditative Player Bar (Pushed down/always present) -->
+        <footer id="floating-audio-player" class="floating-audio-player hidden">
+            <div class="player-inner">
+                <!-- Track Details -->
+                <div class="player-track-info">
+                    <i class="fa-solid fa-circle-play player-play-status-icon"></i>
+                    <div class="player-meta">
+                        <h4 id="player-track-title">Quiet Reflection</h4>
+                        <span id="player-track-voice">Rachel Voice</span>
+                    </div>
+                </div>
+
+                <!-- Main Controls -->
+                <div class="player-controls">
+                    <div class="playback-buttons">
+                        <button id="player-btn-shuffle" class="player-icon-btn" title="Shuffle Mode"><i class="fa-solid fa-shuffle"></i></button>
+                        <button id="player-btn-rewind" class="player-icon-btn" title="Rewind 10s"><i class="fa-solid fa-backward-step"></i></button>
+                        <button id="player-btn-play" class="player-play-btn" title="Play/Pause"><i class="fa-solid fa-play"></i></button>
+                        <button id="player-btn-forward" class="player-icon-btn" title="Forward 10s"><i class="fa-solid fa-forward-step"></i></button>
+                        <button id="player-btn-repeat" class="player-icon-btn active" title="Autoplay Next (Queue Mode)"><i class="fa-solid fa-repeat"></i></button>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <span id="player-time-current">0:00</span>
+                        <div id="player-progress-track" class="progress-track">
+                            <div id="player-progress-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="player-time-total">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Speed & Auxiliary Controls -->
+                <div class="player-aux">
+                    <!-- Ambient Sound Control -->
+                    <div class="ambient-selector">
+                        <button id="player-btn-ambient" class="player-icon-btn ambient-btn" title="Ambient Blend">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                        </button>
+                        <div id="ambient-dropdown" class="ambient-dropdown hidden">
+                            <div class="dropdown-title">Ambient Sound</div>
+                            <select id="select-ambient-sound" class="custom-select ambient-select-input">
+                                <option value="">None (Silence)</option>
+                            </select>
+                            
+                            <div class="ambient-slider-group">
+                                <div class="slider-header">
+                                    <label for="slider-ambient-volume">Ambient Volume</label>
+                                    <span id="val-ambient-volume">15%</span>
+                                </div>
+                                <input type="range" id="slider-ambient-volume" min="0" max="100" value="15">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Playback Speed Control -->
+                    <div class="speed-selector">
+                        <button id="player-btn-speed" class="player-icon-btn speed-btn" title="Playback Speed">
+                            <span id="player-speed-text">1.0x</span>
+                        </button>
+                        <div id="speed-dropdown" class="speed-dropdown hidden">
+                            <button data-speed="0.8">0.8x (Deep Meditative)</button>
+                            <button data-speed="0.9">0.9x (Relaxed)</button>
+                            <button data-speed="1.0" class="active">1.0x (Normal)</button>
+                            <button data-speed="1.15">1.15x (Light)</button>
+                            <button data-speed="1.25">1.25x (Active)</button>
+                        </div>
+                    </div>
+
+                    <a id="player-btn-download" class="player-icon-btn" href="#" download title="Download MP3">
+                        <i class="fa-solid fa-arrow-down-to-bracket"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Hidden Audio Element -->
+        <audio id="hidden-html5-audio" preload="auto"></audio>
+
+        <!-- View Text Modal Overlay -->
+        <div id="prayer-text-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3 id="modal-prayer-title">Prayer Details</h3>
+                    <button id="btn-close-modal" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modal-prayer-meta" class="modal-meta">Rachel | Generated May 2026</p>
+                    <div class="modal-text-content" id="modal-prayer-text"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="modal-btn-play" class="btn primary-btn"><i class="fa-solid fa-play"></i> Play this Audio</button>
+                    <a id="modal-btn-download" class="btn secondary-btn" href="#" download><i class="fa-solid fa-download"></i> Download MP3</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application Script -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

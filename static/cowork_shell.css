@@ -1,0 +1,205 @@
+/* ============================================================
+   Cowork Shell — shared design system for all local dashboards
+   Prayer · Atlas · Resume · Banana · Visualization
+   Namespaced `.cwk-` classes + `--cwk-` tokens so nothing
+   collides with an app's own styles. The nav is FIXED chrome at
+   the top of the viewport; `body` is offset by its height so it
+   never overlaps app content, regardless of the app's layout
+   (works even when the app uses display:flex / grid on <body>).
+   ============================================================ */
+
+:root {
+  --cwk-nav-h: 52px;
+  --cwk-bg: #f7f5f0;
+  --cwk-panel: #ffffff;
+  --cwk-panel-soft: #fbfaf6;
+  --cwk-text: #24262a;
+  --cwk-muted: #6c706f;
+  --cwk-line: #dedbd2;
+  --cwk-line-strong: #c8c3b8;
+  --cwk-accent: #2f7d65;          /* per-app override via inline style */
+  --cwk-accent-ink: #ffffff;
+  --cwk-danger: #b23b3b;
+  --cwk-ok: #2f7d65;
+  --cwk-warn: #b45f06;
+  --cwk-radius: 10px;
+  --cwk-radius-sm: 7px;
+  --cwk-shadow: 0 10px 30px rgba(40, 38, 33, 0.10);
+  --cwk-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+              "Segoe UI", Roboto, sans-serif;
+}
+
+/* Push every app's content below the fixed bar. Applies to any page
+   that loads this stylesheet (the five dashboards). */
+body {
+  padding-top: var(--cwk-nav-h) !important;
+}
+
+/* ---------- Fixed top navigation bar ---------- */
+.cwk-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: var(--cwk-nav-h);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+  background: rgba(247, 245, 240, 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--cwk-line);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02), 0 6px 18px rgba(40, 38, 33, 0.06);
+  font-family: var(--cwk-font);
+  box-sizing: border-box;
+}
+.cwk-nav *,
+.cwk-nav *::before,
+.cwk-nav *::after { box-sizing: border-box; }
+
+.cwk-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--cwk-text);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.cwk-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--cwk-accent);
+  color: var(--cwk-accent-ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.cwk-brand-text { font-size: 15px; }
+
+.cwk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cwk-tabs::-webkit-scrollbar { display: none; }
+
+.cwk-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--cwk-radius-sm);
+  text-decoration: none;
+  color: var(--cwk-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.cwk-tab:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--cwk-text);
+}
+.cwk-tab::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cwk-dot, var(--cwk-line-strong));
+  flex: 0 0 auto;
+}
+.cwk-tab--active {
+  color: var(--cwk-accent-ink);
+  background: var(--cwk-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.cwk-tab--active::before {
+  background: var(--cwk-accent-ink);
+  opacity: 0.9;
+}
+
+.cwk-nav-spacer { flex: 1 1 auto; }
+
+.cwk-nav-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* ---------- Shared status badges ---------- */
+.cwk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--cwk-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid var(--cwk-line);
+  background: var(--cwk-panel);
+  color: var(--cwk-muted);
+}
+.cwk-badge::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--cwk-accent);
+}
+.cwk-badge--ok    { color: var(--cwk-ok);     border-color: rgba(47,125,101,0.35); background: rgba(47,125,101,0.08); }
+.cwk-badge--warn  { color: var(--cwk-warn);   border-color: rgba(180,95,6,0.35);   background: rgba(180,95,6,0.08); }
+.cwk-badge--down  { color: var(--cwk-danger); border-color: rgba(178,59,59,0.35);  background: rgba(178,59,59,0.08); }
+
+/* ---------- Shared button utilities (opt-in) ---------- */
+.cwk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--cwk-radius-sm);
+  border: 1px solid var(--cwk-line-strong);
+  background: var(--cwk-panel);
+  color: var(--cwk-text);
+  font-family: var(--cwk-font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.cwk-btn:hover { box-shadow: var(--cwk-shadow); transform: translateY(-1px); }
+.cwk-btn:active { transform: translateY(0); }
+.cwk-btn--primary { background: var(--cwk-accent); color: var(--cwk-accent-ink); border-color: transparent; }
+.cwk-btn--danger  { background: var(--cwk-danger); color: #fff; border-color: transparent; }
+
+/* ---------- Shared card utility (opt-in) ---------- */
+.cwk-card {
+  background: var(--cwk-panel);
+  border: 1px solid var(--cwk-line);
+  border-radius: var(--cwk-radius);
+  box-shadow: var(--cwk-shadow);
+  padding: 18px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .cwk-nav { gap: 10px; padding: 0 12px; }
+  .cwk-brand-text { display: none; }
+  .cwk-nav-meta { display: none; }
+  .cwk-tab { padding: 6px 10px; font-size: 13px; }
+}

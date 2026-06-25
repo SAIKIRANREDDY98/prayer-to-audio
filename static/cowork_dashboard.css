@@ -1,0 +1,160 @@
+/* ============================================================
+   Cowork Dashboard — unified dark-SaaS shell (sidebar edition)
+   One product, many sections. Charcoal surfaces, a single
+   per-app accent, a fixed left sidebar that is identical across
+   every dashboard. Inspired by Linear / Vercel / shadcn.
+   All classes/tokens namespaced `cwk` / `--cwk-` to avoid
+   collisions with an app's own styles.
+   ============================================================ */
+
+:root {
+  --cwk-side-w: 250px;
+
+  --cwk-bg:       #09090b;   /* app background            */
+  --cwk-panel:    #0e0e11;   /* sidebar / chrome          */
+  --cwk-elev:     #141418;   /* cards                     */
+  --cwk-elev-2:   #1a1a20;   /* inputs / hover            */
+  --cwk-line:     rgba(255,255,255,0.08);
+  --cwk-line-2:   rgba(255,255,255,0.14);
+
+  --cwk-text:     #fafafa;
+  --cwk-muted:    #a1a1aa;
+  --cwk-faint:    #71717a;
+
+  --cwk-accent:   #d4af37;   /* per-app override via inline style */
+  --cwk-accent-ink:#0a0a0c;
+  --cwk-accent-soft: color-mix(in srgb, var(--cwk-accent) 16%, transparent);
+
+  --cwk-radius:   13px;
+  --cwk-radius-sm:9px;
+  --cwk-shadow:   0 1px 0 rgba(255,255,255,0.03), 0 14px 40px rgba(0,0,0,0.45);
+  --cwk-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+              "Segoe UI", Roboto, sans-serif;
+}
+
+/* Offset every page that adopts the shell so content clears the sidebar. */
+body {
+  padding-left: var(--cwk-side-w) !important;
+}
+
+/* ---------------- Sidebar ---------------- */
+.cwk-side {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--cwk-side-w);
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  background: var(--cwk-panel);
+  border-right: 1px solid var(--cwk-line);
+  font-family: var(--cwk-font);
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cwk-side *, .cwk-side *::before, .cwk-side *::after { box-sizing: border-box; }
+
+.cwk-side-brand {
+  display: flex; align-items: center; gap: 11px;
+  padding: 8px 10px 14px;
+  text-decoration: none;
+  color: var(--cwk-text);
+}
+.cwk-side-mark {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(150deg, var(--cwk-accent), color-mix(in srgb, var(--cwk-accent) 55%, #000));
+  color: var(--cwk-accent-ink);
+  font-weight: 800; font-size: 13px; letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cwk-accent) 30%, transparent);
+}
+.cwk-side-brand b { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; display: block; }
+.cwk-side-brand small { font-size: 11px; color: var(--cwk-faint); letter-spacing: 0.04em; text-transform: uppercase; }
+
+.cwk-side-label {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--cwk-faint);
+  padding: 14px 12px 6px;
+}
+
+.cwk-side-nav { display: flex; flex-direction: column; gap: 2px; }
+
+.cwk-item {
+  position: relative;
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 11px;
+  border-radius: var(--cwk-radius-sm);
+  text-decoration: none;
+  color: var(--cwk-muted);
+  font-family: var(--cwk-font);
+  font-size: 13.5px; font-weight: 550;
+  transition: background .15s ease, color .15s ease;
+}
+.cwk-item:hover { background: rgba(255,255,255,0.05); color: var(--cwk-text); }
+.cwk-item svg { width: 17px; height: 17px; flex: 0 0 auto; opacity: .85; }
+.cwk-item .cwk-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cwk-item-color, var(--cwk-line-2));
+  margin-left: auto; flex: 0 0 auto;
+}
+.cwk-item.is-active {
+  background: var(--cwk-accent-soft);
+  color: var(--cwk-text);
+}
+.cwk-item.is-active svg { opacity: 1; color: var(--cwk-accent); }
+.cwk-item.is-active::before {
+  content: ""; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 20px; border-radius: 0 3px 3px 0; background: var(--cwk-accent);
+}
+
+.cwk-side-foot { margin-top: auto; padding: 12px 6px 4px; display: flex; flex-direction: column; gap: 8px; }
+.cwk-side-status {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--cwk-muted);
+  padding: 8px 11px; border: 1px solid var(--cwk-line); border-radius: var(--cwk-radius-sm);
+  background: var(--cwk-elev);
+}
+.cwk-side-status .pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.5); animation: cwk-pulse 2s infinite; }
+@keyframes cwk-pulse { 0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)} 70%{box-shadow:0 0 0 7px rgba(52,211,153,0)} 100%{box-shadow:0 0 0 0 rgba(52,211,153,0)} }
+.cwk-hub-link { font-size: 12px; color: var(--cwk-faint); text-decoration: none; padding: 2px 11px; }
+.cwk-hub-link:hover { color: var(--cwk-text); }
+
+/* ---------------- Shared component utilities (opt-in) ---------------- */
+.cwk-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:10px 16px; border-radius:var(--cwk-radius-sm);
+  border:1px solid var(--cwk-line-2); background:var(--cwk-elev-2); color:var(--cwk-text);
+  font-family:var(--cwk-font); font-size:14px; font-weight:600; cursor:pointer;
+  transition:transform .12s ease, box-shadow .15s ease, background .15s;
+}
+.cwk-btn:hover{ transform:translateY(-1px); box-shadow:var(--cwk-shadow); }
+.cwk-btn--primary{ background:var(--cwk-accent); color:var(--cwk-accent-ink); border-color:transparent; }
+.cwk-card{ background:var(--cwk-elev); border:1px solid var(--cwk-line); border-radius:var(--cwk-radius); box-shadow:var(--cwk-shadow); padding:18px; }
+.cwk-badge{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px;
+  font-family:var(--cwk-font); font-size:12px; font-weight:600; line-height:1;
+  border:1px solid var(--cwk-line); background:var(--cwk-elev); color:var(--cwk-muted);
+}
+
+/* ---------------- Embedded in the front door: hide own sidebar ---------------- */
+html.cwk-embed .cwk-side { display: none !important; }
+html.cwk-embed body { padding-left: 0 !important; padding-top: 0 !important; }
+
+/* ---------------- Responsive: collapse to top bar ---------------- */
+@media (max-width: 880px) {
+  body { padding-left: 0 !important; padding-top: 58px !important; }
+  .cwk-side {
+    flex-direction: row; align-items: center; gap: 8px;
+    top: 0; left: 0; right: 0; bottom: auto; width: 100%; height: 58px;
+    padding: 0 12px; border-right: none; border-bottom: 1px solid var(--cwk-line);
+    overflow-x: auto; overflow-y: hidden;
+  }
+  .cwk-side-brand { padding: 0 6px 0 0; }
+  .cwk-side-brand small { display: none; }
+  .cwk-side-label, .cwk-side-foot { display: none; }
+  .cwk-side-nav { flex-direction: row; gap: 2px; }
+  .cwk-item .cwk-dot { display: none; }
+  .cwk-item.is-active::before { left: 0; top: auto; bottom: -1px; transform: none; width: 100%; height: 2px; border-radius: 2px; }
+}
